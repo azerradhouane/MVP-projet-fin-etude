@@ -17,6 +17,13 @@ class _LoginPageState extends State<LoginPage> {
   bool _loading=false;
 
   void _login() async{
+    if(_usernameController.text.isEmpty||_passwordController.text.isEmpty){
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text("Please fill all the fields")),
+      );
+      return;
+    }
+
     setState(() => _loading=true);
 
     final success=await _autService.login(_usernameController.text,_passwordController.text);
@@ -24,8 +31,10 @@ class _LoginPageState extends State<LoginPage> {
     setState(() => _loading=false);
 
     if(success){
+      if(!mounted) return;
       Navigator.pushReplacement(context,MaterialPageRoute(builder: (_)=> const ProfilePage()));
     }else{
+      if(!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("Login faile")));
     }
   }

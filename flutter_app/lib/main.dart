@@ -20,6 +20,7 @@ class MyApp extends StatelessWidget {
     );
     return MaterialApp(
       debugShowCheckedModeBanner: false,
+      title: 'Ghabetna',
       theme: AppTheme.lightTheme,
       home: const LoginPage(),
     );

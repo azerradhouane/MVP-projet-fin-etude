@@ -45,14 +45,32 @@ class _ProfilePageState extends State<ProfilePage> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text("Username:${_profile!['username']}"),
-            Text("Full name: ${_profile!['full_name']}"),
-            Text("Email: ${_profile!['email']}"),
-            Text("Role: ${_profile!['role']}"),
-            const SizedBox(height: 30),
+            Card(
+              child: Padding(
+                padding: const EdgeInsets.all(16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      "Username: ${_profile!['username']}",
+                      style: const TextStyle(fontSize: 18),
+                    ),
+                    const SizedBox(height: 8,),
+                    Text("Full Name: ${_profile!['full_name'] ?? 'N/A'}"),
+                    const SizedBox(height: 8,),
+                    Text("Email: ${_profile!['email']}"),
+                    const SizedBox(height: 8,),
+                    Text("Role: ${_profile!['role']}")
+                  ],
+                ),
+                ),
+            ),
+            const SizedBox(height: 30,),
             ElevatedButton(
               onPressed: _logout,
-              style: ElevatedButton.styleFrom(backgroundColor: Colors.red), 
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Color(0xFFA3060B)
+              ), 
               child: const Text("Logout")
               )
           ],
