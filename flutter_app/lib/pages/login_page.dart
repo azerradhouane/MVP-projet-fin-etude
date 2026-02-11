@@ -35,7 +35,7 @@ class _LoginPageState extends State<LoginPage> {
       Navigator.pushReplacement(context,MaterialPageRoute(builder: (_)=> const ProfilePage()));
     }else{
       if(!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("Login faile")));
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("Login failed")));
     }
   }
 
