@@ -1,4 +1,7 @@
+import 'package:auth_front/pages/incident_create_page.dart';
+import 'package:auth_front/pages/incident_list_page.dart';
 import 'package:auth_front/pages/login_page.dart';
+import 'package:auth_front/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:auth_front/services/auth_service.dart';
 
@@ -66,6 +69,34 @@ class _ProfilePageState extends State<ProfilePage> {
                 ),
             ),
             const SizedBox(height: 30,),
+            ElevatedButton.icon(onPressed: (){
+              Navigator.push(
+                context, 
+                MaterialPageRoute(builder: (_)=>const IncidentCreatePage())
+                ).then((value){
+                  if(value==true){
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(content: Text("Incident created!"))
+                    );
+                  }
+                });
+            }, 
+            label: const Text("Report Incident"),
+            icon: const Icon(Icons.add),
+            ),
+            const SizedBox(height: 10,),
+            ElevatedButton.icon(
+              onPressed: (){
+                Navigator.push(
+                  context, 
+                  MaterialPageRoute(builder: (_)=>const IncidentListPage())
+                  );
+              }, 
+              label: Text("View My Incidents"),
+              icon: const Icon(Icons.list),
+              style: ElevatedButton.styleFrom(backgroundColor: AppColors.secondary),
+              ),
+            const SizedBox(height: 10,),
             ElevatedButton(
               onPressed: _logout,
               style: ElevatedButton.styleFrom(

@@ -4,13 +4,13 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
 class AuthService {
 // For Physical Android/iOS Device (USB or same WiFi):
-//static const _baseUrl="http://192.168.100.3:8001/auth"; 
+//static const _baseUrl="http://192.168.100.3:8000/auth"; 
 
 // For Android Emulator on PC:
-//static const _baseUrl = "http://10.0.2.2:8001/auth";
+//static const _baseUrl = "http://10.0.2.2:8000/auth";
 
 // For Chrome/Web:
-static const _baseUrl = "http://localhost:8001/auth";
+static const _baseUrl = "http://localhost:8000/auth";
   final _storage=const FlutterSecureStorage();
 
   Future<bool> register({
